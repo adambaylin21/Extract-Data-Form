@@ -1,0 +1,319 @@
+# Forum Scraper Agent Configuration
+
+# Scraper settings
+scraper:
+  # User agent string for HTTP requests
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  
+  # Delay between requests in seconds (to be respectful to servers)
+  request_delay: 1.0
+  
+  # Maximum number of retry attempts for failed requests
+  max_retries: 3
+  
+  # Request timeout in seconds
+  timeout: 30
+  
+  # Maximum number of pages to scrape per topic
+  max_pages: 100
+  
+  # Maximum number of posts to extract per page
+  max_posts_per_page: 50
+  
+  # Whether to respect robots.txt
+  respect_robots_txt: true
+  
+  # Custom headers to send with requests
+  custom_headers:
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+    Accept-Language: "en-US,en;q=0.5"
+    Accept-Encoding: "gzip, deflate"
+    Connection: "keep-alive"
+    Upgrade-Insecure-Requests: "1"
+
+# Output settings
+output:
+  # Output directory for scraped data
+  directory: "output"
+  
+  # JSON indentation level (0 for compact format)
+  json_indent: 2
+  
+  # Whether to save each topic in a separate file
+  separate_files: true
+  
+  # Whether to include metadata in output
+  include_metadata: true
+  
+  # Whether to pretty-print JSON output
+  pretty_print: true
+  
+  # File naming pattern for topic files
+  filename_pattern: "{topic_id}_{title}"
+
+# Logging settings
+logging:
+  # Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: "INFO"
+  
+  # Log file path (empty for no file logging)
+  file: "forum_scraper.log"
+  
+  # Log format
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  
+  # Log rotation settings
+  rotation: "10 MB"
+  retention: "7 days"
+
+# Platform-specific settings
+platforms:
+  # vBulletin-specific settings
+  vbulletin:
+    # CSS selectors for vBulletin forums
+    selectors:
+      posts: ".postbit, .postcontainer"
+      post_content: ".postcontent, .post_message"
+      author: ".username, .postuser"
+      timestamp: ".postdate, .posttime"
+      pagination: ".pagination, .pagenav"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # phpBB-specific settings
+  phpbb:
+    # CSS selectors for phpBB forums
+    selectors:
+      posts: ".post, .postbody"
+      post_content: ".content, .postbody"
+      author: ".author, .postprofile"
+      timestamp: ".posttime, .date"
+      pagination: ".pagination, .pagination li"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # SMF-specific settings
+  smf:
+    # CSS selectors for SMF forums
+    selectors:
+      posts: ".windowbg, .tbg"
+      post_content: ".post, .inner"
+      author: ".poster, .name"
+      timestamp: ".keyinfo, .smalltext"
+      pagination: ".pagelinks, .navigate_section"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # MyBB-specific settings
+  mybb:
+    # CSS selectors for MyBB forums
+    selectors:
+      posts: ".post_content, .post"
+      post_content: ".post_body, .post_content"
+      author: ".author, .post_author"
+      timestamp: ".post_date, .post_time"
+      pagination: ".pagination, .multipage"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # XenForo-specific settings
+  xenforo:
+    # CSS selectors for XenForo forums
+    selectors:
+      posts: ".message, .messageContent"
+      post_content: ".messageContent, .messageText"
+      author: ".author, .messageUserInfo"
+      timestamp: ".DateTime, .datePermalink"
+      pagination: ".PageNav, .pageNav"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # Vanilla-specific settings
+  vanilla:
+    # CSS selectors for Vanilla forums
+    selectors:
+      posts: ".Comment, .Item-Body"
+      post_content: ".Message, .Item-Body"
+      author: ".Author, .Username"
+      timestamp: ".Meta, .DateCreated"
+      pagination: ".Pager, .PageNumbers"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+  # Discourse-specific settings
+  discourse:
+    # CSS selectors for Discourse forums
+    selectors:
+      posts: ".topic-post, .post"
+      post_content: ".cooked, .post-content"
+      author: ".creator, .username"
+      timestamp: ".post-time, .relative-date"
+      pagination: ".topic-map, .topic-navigation"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+  
+  # Generic settings for unknown platforms
+  generic:
+    # CSS selectors for generic forums
+    selectors:
+      posts: "article, .post, .message"
+      post_content: ".content, .text, .body"
+      author: ".author, .user, .name"
+      timestamp: ".time, .date, .timestamp"
+      pagination: ".pagination, .nav, .pager"
+    
+    # Platform-specific options
+    options:
+      parse_relative_dates: true
+      extract_quotes: false
+      extract_signatures: false
+
+# Rate limiting settings
+rate_limiting:
+  # Whether to enable rate limiting
+  enabled: true
+  
+  # Requests per minute
+  requests_per_minute: 60
+  
+  # Burst limit (maximum concurrent requests)
+  burst_limit: 5
+  
+  # Whether to use random delays
+  random_delays: true
+  
+  # Minimum random delay in seconds
+  min_delay: 0.5
+  
+  # Maximum random delay in seconds
+  max_delay: 2.0
+
+# Proxy settings (optional)
+proxy:
+  # Whether to use proxy
+  enabled: false
+  
+  # Proxy URL (e.g., http://proxy.example.com:8080)
+  url: ""
+  
+  # Proxy username (if required)
+  username: ""
+  
+  # Proxy password (if required)
+  password: ""
+  
+  # List of proxy URLs for rotation
+  proxy_list: []
+  
+  # Proxy rotation strategy (random, round_robin)
+  rotation_strategy: "random"
+
+# Authentication settings (optional)
+authentication:
+  # Whether to use authentication
+  enabled: false
+  
+  # Authentication type (basic, cookie, form)
+  type: "cookie"
+  
+  # Basic auth settings
+  basic:
+    username: ""
+    password: ""
+  
+  # Cookie auth settings
+  cookie:
+    # Path to cookies file (JSON format)
+    cookies_file: ""
+  
+  # Form auth settings
+  form:
+    # Login URL
+    login_url: ""
+    
+    # Form field names
+    username_field: "username"
+    password_field: "password"
+    
+    # Form data (additional fields)
+    form_data: {}
+    
+    # Whether to follow redirects after login
+    follow_redirects: true
+
+# Data processing settings
+data_processing:
+  # Whether to clean and normalize text
+  clean_text: true
+  
+  # Whether to remove HTML tags from content
+  remove_html: true
+  
+  # Whether to extract and parse dates
+  parse_dates: true
+  
+  # Whether to extract and parse numbers
+  parse_numbers: true
+  
+  # Whether to validate extracted data
+  validate_data: true
+  
+  # Whether to filter out empty posts
+  filter_empty_posts: true
+  
+  # Minimum post length (characters)
+  min_post_length: 10
+  
+  # Maximum post length (characters, 0 for no limit)
+  max_post_length: 0
+
+# Error handling settings
+error_handling:
+  # Whether to continue on errors
+  continue_on_error: true
+  
+  # Maximum number of consecutive errors before stopping
+  max_consecutive_errors: 5
+  
+  # Whether to log errors
+  log_errors: true
+  
+  # Whether to save error reports
+  save_error_reports: true
+  
+  # Error reports directory
+  error_reports_dir: "error_reports"
+  
+  # Whether to retry failed requests
+  retry_failed_requests: true
+  
+  # Retry delay multiplier (exponential backoff)
+  retry_delay_multiplier: 2.0

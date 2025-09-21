@@ -1,0 +1,36 @@
+# Core web scraping libraries
+beautifulsoup4==4.12.2
+lxml==4.9.3
+scrapy==2.11.0
+selenium==4.15.2
+requests==2.31.0
+
+# Browser automation
+webdriver-manager==4.0.1
+
+# Data processing and serialization
+pandas==2.1.1
+pyyaml==6.0.1
+
+# Configuration and CLI
+click==8.1.7
+python-dotenv==1.0.0
+
+# Logging and debugging
+loguru==0.7.2
+
+# Rate limiting and respectful scraping
+aiohttp==3.8.6
+asyncio==3.4.3
+
+# Data validation
+pydantic==2.4.2
+
+# Utilities
+tqdm==4.66.1
+fake-useragent==1.4.0
+
+# Development and testing (optional)
+pytest==7.4.2
+black==23.9.1
+flake8==6.1.0
